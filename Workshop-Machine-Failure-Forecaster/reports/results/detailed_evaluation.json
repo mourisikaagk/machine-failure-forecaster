@@ -1,0 +1,722 @@
+{
+  "generated_at_utc": "2026-12-28T07:19:49.892247+00:00",
+  "default_horizon_hours": 6,
+  "shutdown_rows_excluded_from_labeling": 3,
+  "feature_columns": [
+    "rms_max",
+    "rms_mean",
+    "rms_std_across_ch",
+    "kurtosis_max",
+    "kurtosis_mean",
+    "crest_factor_max",
+    "crest_factor_mean",
+    "impulse_factor_max",
+    "shape_factor_max",
+    "peak_to_peak_max",
+    "variance_max",
+    "skewness_max",
+    "spectral_energy_max",
+    "spectral_centroid_hz_mean",
+    "spectral_bandwidth_hz_mean",
+    "spectral_entropy_mean",
+    "spectral_kurtosis_max",
+    "band_ratio_0_1000hz_max",
+    "band_ratio_1000_3000hz_max",
+    "band_ratio_3000_6000hz_max",
+    "band_ratio_6000_10000hz_max",
+    "rms_max_ratio_to_early",
+    "rms_mean_ratio_to_early",
+    "kurtosis_max_ratio_to_early"
+  ],
+  "n_independent_experiments": 3,
+  "generalization_limitation": "Only 3 independent run-to-failure experiments are available in NASA IMS. Leave-One-Experiment-Out metrics estimate cross-run behavior without temporal leakage, but 3 runs are insufficient for claiming broad fleet-level generalization.",
+  "per_horizon": {
+    "1h": {
+      "Usage-Age Baseline": {
+        "n_samples": 9461,
+        "n_positive": 18,
+        "n_negative": 9443,
+        "tn": 2957,
+        "fp": 6486,
+        "fn": 7,
+        "tp": 11,
+        "accuracy": 0.3137,
+        "precision": 0.0017,
+        "recall": 0.6111,
+        "f1_score": 0.0034,
+        "roc_auc": 0.5623,
+        "pr_auc": 0.3901,
+        "brier_score": null,
+        "score_is_probability": false,
+        "total_events": 3,
+        "detected_events": 2,
+        "event_recall": 0.6667,
+        "total_days": 86.01,
+        "false_alarm_episodes": 20,
+        "false_alarm_points": 6486,
+        "false_alarm_time_pct": 68.69,
+        "false_alarms_per_day_episodes": 0.233,
+        "false_alarms_per_day_points": 75.413,
+        "lead_time_hours_list": [
+          0.44,
+          1.0
+        ],
+        "mean_lead_time_hours": 0.72,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 1149,
+            "false_alarm_episodes": 15,
+            "false_alarms_per_day_episodes": 0.435,
+            "false_alarms_per_day_points": 33.322
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": false,
+            "lead_time_hours": null,
+            "false_alarm_points": 0,
+            "false_alarm_episodes": 0,
+            "false_alarms_per_day_episodes": 0.0,
+            "false_alarms_per_day_points": 0.0
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 1.0,
+            "false_alarm_points": 5337,
+            "false_alarm_episodes": 5,
+            "false_alarms_per_day_episodes": 0.112,
+            "false_alarms_per_day_points": 119.364
+          }
+        ]
+      },
+      "Random Forest": {
+        "n_samples": 9461,
+        "n_positive": 18,
+        "n_negative": 9443,
+        "tn": 9432,
+        "fp": 11,
+        "fn": 1,
+        "tp": 17,
+        "accuracy": 0.9987,
+        "precision": 0.6071,
+        "recall": 0.9444,
+        "f1_score": 0.7391,
+        "roc_auc": 0.9685,
+        "pr_auc": 0.734,
+        "brier_score": 0.0009,
+        "score_is_probability": true,
+        "total_events": 3,
+        "detected_events": 3,
+        "event_recall": 1.0,
+        "total_days": 86.01,
+        "false_alarm_episodes": 2,
+        "false_alarm_points": 11,
+        "false_alarm_time_pct": 0.12,
+        "false_alarms_per_day_episodes": 0.023,
+        "false_alarms_per_day_points": 0.128,
+        "lead_time_hours_list": [
+          0.44,
+          1.0,
+          1.0
+        ],
+        "mean_lead_time_hours": 0.81,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 0,
+            "false_alarm_episodes": 0,
+            "false_alarms_per_day_episodes": 0.0,
+            "false_alarms_per_day_points": 0.0
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 1.0,
+            "false_alarm_points": 2,
+            "false_alarm_episodes": 1,
+            "false_alarms_per_day_episodes": 0.147,
+            "false_alarms_per_day_points": 0.294
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 1.0,
+            "false_alarm_points": 9,
+            "false_alarm_episodes": 1,
+            "false_alarms_per_day_episodes": 0.022,
+            "false_alarms_per_day_points": 0.201
+          }
+        ]
+      },
+      "Isolation Forest": {
+        "n_samples": 9461,
+        "n_positive": 18,
+        "n_negative": 9443,
+        "tn": 2967,
+        "fp": 6476,
+        "fn": 0,
+        "tp": 18,
+        "accuracy": 0.3155,
+        "precision": 0.0028,
+        "recall": 1.0,
+        "f1_score": 0.0055,
+        "roc_auc": 0.9691,
+        "pr_auc": 0.1456,
+        "brier_score": null,
+        "score_is_probability": false,
+        "total_events": 3,
+        "detected_events": 3,
+        "event_recall": 1.0,
+        "total_days": 86.01,
+        "false_alarm_episodes": 232,
+        "false_alarm_points": 6476,
+        "false_alarm_time_pct": 68.58,
+        "false_alarms_per_day_episodes": 2.697,
+        "false_alarms_per_day_points": 75.297,
+        "lead_time_hours_list": [
+          0.44,
+          1.0,
+          1.0
+        ],
+        "mean_lead_time_hours": 0.81,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 1996,
+            "false_alarm_episodes": 23,
+            "false_alarms_per_day_episodes": 0.667,
+            "false_alarms_per_day_points": 57.886
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 1.0,
+            "false_alarm_points": 189,
+            "false_alarm_episodes": 10,
+            "false_alarms_per_day_episodes": 1.468,
+            "false_alarms_per_day_points": 27.743
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 1.0,
+            "false_alarm_points": 4291,
+            "false_alarm_episodes": 199,
+            "false_alarms_per_day_episodes": 4.451,
+            "false_alarms_per_day_points": 95.97
+          }
+        ]
+      }
+    },
+    "3h": {
+      "Usage-Age Baseline": {
+        "n_samples": 9461,
+        "n_positive": 42,
+        "n_negative": 9419,
+        "tn": 2930,
+        "fp": 6489,
+        "fn": 19,
+        "tp": 23,
+        "accuracy": 0.3121,
+        "precision": 0.0035,
+        "recall": 0.5476,
+        "f1_score": 0.007,
+        "roc_auc": 0.5446,
+        "pr_auc": 0.4546,
+        "brier_score": null,
+        "score_is_probability": false,
+        "total_events": 3,
+        "detected_events": 2,
+        "event_recall": 0.6667,
+        "total_days": 86.01,
+        "false_alarm_episodes": 20,
+        "false_alarm_points": 6489,
+        "false_alarm_time_pct": 68.89,
+        "false_alarms_per_day_episodes": 0.233,
+        "false_alarms_per_day_points": 75.448,
+        "lead_time_hours_list": [
+          0.44,
+          3.0
+        ],
+        "mean_lead_time_hours": 1.72,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 1155,
+            "false_alarm_episodes": 15,
+            "false_alarms_per_day_episodes": 0.435,
+            "false_alarms_per_day_points": 33.496
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": false,
+            "lead_time_hours": null,
+            "false_alarm_points": 0,
+            "false_alarm_episodes": 0,
+            "false_alarms_per_day_episodes": 0.0,
+            "false_alarms_per_day_points": 0.0
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 3.0,
+            "false_alarm_points": 5334,
+            "false_alarm_episodes": 5,
+            "false_alarms_per_day_episodes": 0.112,
+            "false_alarms_per_day_points": 119.297
+          }
+        ]
+      },
+      "Random Forest": {
+        "n_samples": 9461,
+        "n_positive": 42,
+        "n_negative": 9419,
+        "tn": 9366,
+        "fp": 53,
+        "fn": 8,
+        "tp": 34,
+        "accuracy": 0.9936,
+        "precision": 0.3908,
+        "recall": 0.8095,
+        "f1_score": 0.5271,
+        "roc_auc": 0.9556,
+        "pr_auc": 0.5494,
+        "brier_score": 0.0057,
+        "score_is_probability": true,
+        "total_events": 3,
+        "detected_events": 3,
+        "event_recall": 1.0,
+        "total_days": 86.01,
+        "false_alarm_episodes": 3,
+        "false_alarm_points": 53,
+        "false_alarm_time_pct": 0.56,
+        "false_alarms_per_day_episodes": 0.035,
+        "false_alarms_per_day_points": 0.616,
+        "lead_time_hours_list": [
+          0.44,
+          1.67,
+          3.0
+        ],
+        "mean_lead_time_hours": 1.7,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 9,
+            "false_alarm_episodes": 2,
+            "false_alarms_per_day_episodes": 0.058,
+            "false_alarms_per_day_points": 0.261
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 1.67,
+            "false_alarm_points": 0,
+            "false_alarm_episodes": 0,
+            "false_alarms_per_day_episodes": 0.0,
+            "false_alarms_per_day_points": 0.0
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 3.0,
+            "false_alarm_points": 44,
+            "false_alarm_episodes": 1,
+            "false_alarms_per_day_episodes": 0.022,
+            "false_alarms_per_day_points": 0.984
+          }
+        ]
+      },
+      "Isolation Forest": {
+        "n_samples": 9461,
+        "n_positive": 42,
+        "n_negative": 9419,
+        "tn": 2967,
+        "fp": 6452,
+        "fn": 0,
+        "tp": 42,
+        "accuracy": 0.318,
+        "precision": 0.0065,
+        "recall": 1.0,
+        "f1_score": 0.0129,
+        "roc_auc": 0.9734,
+        "pr_auc": 0.4071,
+        "brier_score": null,
+        "score_is_probability": false,
+        "total_events": 3,
+        "detected_events": 3,
+        "event_recall": 1.0,
+        "total_days": 86.01,
+        "false_alarm_episodes": 232,
+        "false_alarm_points": 6452,
+        "false_alarm_time_pct": 68.5,
+        "false_alarms_per_day_episodes": 2.697,
+        "false_alarms_per_day_points": 75.018,
+        "lead_time_hours_list": [
+          0.44,
+          3.0,
+          3.0
+        ],
+        "mean_lead_time_hours": 2.15,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 1996,
+            "false_alarm_episodes": 23,
+            "false_alarms_per_day_episodes": 0.667,
+            "false_alarms_per_day_points": 57.886
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 3.0,
+            "false_alarm_points": 177,
+            "false_alarm_episodes": 10,
+            "false_alarms_per_day_episodes": 1.468,
+            "false_alarms_per_day_points": 25.982
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 3.0,
+            "false_alarm_points": 4279,
+            "false_alarm_episodes": 199,
+            "false_alarms_per_day_episodes": 4.451,
+            "false_alarms_per_day_points": 95.702
+          }
+        ]
+      }
+    },
+    "6h": {
+      "Usage-Age Baseline": {
+        "n_samples": 9461,
+        "n_positive": 78,
+        "n_negative": 9383,
+        "tn": 2889,
+        "fp": 6494,
+        "fn": 37,
+        "tp": 41,
+        "accuracy": 0.3097,
+        "precision": 0.0063,
+        "recall": 0.5256,
+        "f1_score": 0.0124,
+        "roc_auc": 0.5468,
+        "pr_auc": 0.4781,
+        "brier_score": null,
+        "score_is_probability": false,
+        "total_events": 3,
+        "detected_events": 2,
+        "event_recall": 0.6667,
+        "total_days": 86.01,
+        "false_alarm_episodes": 20,
+        "false_alarm_points": 6494,
+        "false_alarm_time_pct": 69.21,
+        "false_alarms_per_day_episodes": 0.233,
+        "false_alarms_per_day_points": 75.506,
+        "lead_time_hours_list": [
+          0.44,
+          6.0
+        ],
+        "mean_lead_time_hours": 3.22,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 1164,
+            "false_alarm_episodes": 15,
+            "false_alarms_per_day_episodes": 0.435,
+            "false_alarms_per_day_points": 33.757
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": false,
+            "lead_time_hours": null,
+            "false_alarm_points": 0,
+            "false_alarm_episodes": 0,
+            "false_alarms_per_day_episodes": 0.0,
+            "false_alarms_per_day_points": 0.0
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 6.0,
+            "false_alarm_points": 5330,
+            "false_alarm_episodes": 5,
+            "false_alarms_per_day_episodes": 0.112,
+            "false_alarms_per_day_points": 119.208
+          }
+        ]
+      },
+      "Random Forest": {
+        "n_samples": 9461,
+        "n_positive": 78,
+        "n_negative": 9383,
+        "tn": 9308,
+        "fp": 75,
+        "fn": 20,
+        "tp": 58,
+        "accuracy": 0.99,
+        "precision": 0.4361,
+        "recall": 0.7436,
+        "f1_score": 0.5498,
+        "roc_auc": 0.9061,
+        "pr_auc": 0.5362,
+        "brier_score": 0.0091,
+        "score_is_probability": true,
+        "total_events": 3,
+        "detected_events": 3,
+        "event_recall": 1.0,
+        "total_days": 86.01,
+        "false_alarm_episodes": 3,
+        "false_alarm_points": 75,
+        "false_alarm_time_pct": 0.8,
+        "false_alarms_per_day_episodes": 0.035,
+        "false_alarms_per_day_points": 0.872,
+        "lead_time_hours_list": [
+          0.44,
+          2.67,
+          6.0
+        ],
+        "mean_lead_time_hours": 3.04,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 20,
+            "false_alarm_episodes": 1,
+            "false_alarms_per_day_episodes": 0.029,
+            "false_alarms_per_day_points": 0.58
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 2.67,
+            "false_alarm_points": 0,
+            "false_alarm_episodes": 0,
+            "false_alarms_per_day_episodes": 0.0,
+            "false_alarms_per_day_points": 0.0
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 6.0,
+            "false_alarm_points": 55,
+            "false_alarm_episodes": 2,
+            "false_alarms_per_day_episodes": 0.045,
+            "false_alarms_per_day_points": 1.23
+          }
+        ]
+      },
+      "Isolation Forest": {
+        "n_samples": 9461,
+        "n_positive": 78,
+        "n_negative": 9383,
+        "tn": 2967,
+        "fp": 6416,
+        "fn": 0,
+        "tp": 78,
+        "accuracy": 0.3218,
+        "precision": 0.012,
+        "recall": 1.0,
+        "f1_score": 0.0237,
+        "roc_auc": 0.9634,
+        "pr_auc": 0.3897,
+        "brier_score": null,
+        "score_is_probability": false,
+        "total_events": 3,
+        "detected_events": 3,
+        "event_recall": 1.0,
+        "total_days": 86.01,
+        "false_alarm_episodes": 232,
+        "false_alarm_points": 6416,
+        "false_alarm_time_pct": 68.38,
+        "false_alarms_per_day_episodes": 2.697,
+        "false_alarms_per_day_points": 74.599,
+        "lead_time_hours_list": [
+          0.44,
+          6.0,
+          6.0
+        ],
+        "mean_lead_time_hours": 4.15,
+        "per_experiment": [
+          {
+            "experiment_id": "1st_test",
+            "duration_days": 34.48,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 0.44,
+            "false_alarm_points": 1996,
+            "false_alarm_episodes": 23,
+            "false_alarms_per_day_episodes": 0.667,
+            "false_alarms_per_day_points": 57.886
+          },
+          {
+            "experiment_id": "2nd_test",
+            "duration_days": 6.81,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 6.0,
+            "false_alarm_points": 159,
+            "false_alarm_episodes": 10,
+            "false_alarms_per_day_episodes": 1.468,
+            "false_alarms_per_day_points": 23.339
+          },
+          {
+            "experiment_id": "3rd_test",
+            "duration_days": 44.71,
+            "event_present": true,
+            "event_detected": true,
+            "lead_time_hours": 6.0,
+            "false_alarm_points": 4261,
+            "false_alarm_episodes": 199,
+            "false_alarms_per_day_episodes": 4.451,
+            "false_alarms_per_day_points": 95.299
+          }
+        ]
+      }
+    }
+  },
+  "calibration_reliability_bins": [
+    {
+      "mean_predicted_prob": 0.0,
+      "observed_frequency": 0.0016
+    },
+    {
+      "mean_predicted_prob": 0.0057,
+      "observed_frequency": 0.0004
+    },
+    {
+      "mean_predicted_prob": 0.011,
+      "observed_frequency": 0.0031
+    },
+    {
+      "mean_predicted_prob": 0.0626,
+      "observed_frequency": 0.0086
+    },
+    {
+      "mean_predicted_prob": 0.1932,
+      "observed_frequency": 0.0517
+    }
+  ],
+  "chronological_rf_reference": {
+    "n_samples": 6323,
+    "n_positive": 37,
+    "n_negative": 6286,
+    "tn": 6231,
+    "fp": 55,
+    "fn": 0,
+    "tp": 37,
+    "accuracy": 0.9913,
+    "precision": 0.4022,
+    "recall": 1.0,
+    "f1_score": 0.5736,
+    "roc_auc": 0.9987,
+    "pr_auc": 0.7924,
+    "brier_score": 0.0059,
+    "score_is_probability": true,
+    "total_events": 1,
+    "detected_events": 1,
+    "event_recall": 1.0,
+    "total_days": 44.71,
+    "false_alarm_episodes": 2,
+    "false_alarm_points": 55,
+    "false_alarm_time_pct": 0.87,
+    "false_alarms_per_day_episodes": 0.045,
+    "false_alarms_per_day_points": 1.23,
+    "lead_time_hours_list": [
+      6.0
+    ],
+    "mean_lead_time_hours": 6.0,
+    "per_experiment": [
+      {
+        "experiment_id": "3rd_test",
+        "duration_days": 44.71,
+        "event_present": true,
+        "event_detected": true,
+        "lead_time_hours": 6.0,
+        "false_alarm_points": 55,
+        "false_alarm_episodes": 2,
+        "false_alarms_per_day_episodes": 0.045,
+        "false_alarms_per_day_points": 1.23
+      }
+    ]
+  },
+  "default_schedule_summary": {
+    "available_hours": 6.0,
+    "allocated_hours": 6.0,
+    "remaining_hours": 0.0,
+    "utilization_pct": 100.0,
+    "total_candidate_tasks": 3,
+    "scheduled_count": 3,
+    "unscheduled_count": 0,
+    "high_priority_unscheduled": 0,
+    "expected_risk_covered": 2.493,
+    "expected_risk_unscheduled": 0.0,
+    "hypothetical_fa_cost_usd": 76.11,
+    "hypothetical_missed_cost_usd": 0.0,
+    "hypothetical_exposure_usd": 76.11,
+    "planning_assumption_note": "Inspection durations, technician hours, and USD cost weights are hypothetical planning assumptions (not provided by NASA IMS)."
+  }
+}

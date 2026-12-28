@@ -1,0 +1,35 @@
+{
+  "1st_test": {
+    "recordings": 2156,
+    "calendar_days": 34.48,
+    "active_days": 14.39,
+    "rms_max_median": 0.1632,
+    "rms_max_p95": 0.1898,
+    "rms_max_peak": 0.5936,
+    "kurtosis_max_median": 1.6786,
+    "kurtosis_max_peak": 71.5796,
+    "shutdown_near_zero": 0
+  },
+  "2nd_test": {
+    "recordings": 984,
+    "calendar_days": 6.83,
+    "active_days": 6.83,
+    "rms_max_median": 0.1023,
+    "rms_max_p95": 0.1793,
+    "rms_max_peak": 0.725,
+    "kurtosis_max_median": 1.4796,
+    "kurtosis_max_peak": 14.1137,
+    "shutdown_near_zero": 2
+  },
+  "3rd_test": {
+    "recordings": 6324,
+    "calendar_days": 44.72,
+    "active_days": 43.89,
+    "rms_max_median": 0.0787,
+    "rms_max_p95": 0.0882,
+    "rms_max_peak": 0.7588,
+    "kurtosis_max_median": 0.4141,
+    "kurtosis_max_peak": 16.7486,
+    "shutdown_near_zero": 1
+  }
+}

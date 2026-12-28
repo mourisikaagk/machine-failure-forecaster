@@ -1,0 +1,60 @@
+{
+  "project": "Workshop Machine Failure Forecaster",
+  "project_code": "ML-10",
+  "created_at_utc": "2026-12-22T16:52:18.224636+00:00",
+  "source_url": "https://data.nasa.gov/docs/legacy/IMS.zip",
+  "alternative_url": "https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip",
+  "documentation_url": "https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/",
+  "raw_zip_path": "data/raw/IMS.zip",
+  "raw_zip_sha256": "6CB42C263B0281C725ABF99F4B9FCF49915C949F31DBD2333877DC2E06CE9EC2",
+  "raw_zip_size_bytes": 1061902801,
+  "raw_data_modified": false,
+  "experiments": {
+    "1st_test": {
+      "folder": "1st_test",
+      "total_files": 2156,
+      "valid_files": 2156,
+      "invalid_files": 0,
+      "shutdown_near_zero_files": 0,
+      "channels": 8,
+      "start": "2003-10-22 12:06:24",
+      "end": "2003-11-25 23:39:56",
+      "documented_outcome": "Inner race defect in Bearing 3 (Ch 5&6) and roller element defect in Bearing 4 (Ch 7&8)"
+    },
+    "2nd_test": {
+      "folder": "2nd_test",
+      "total_files": 984,
+      "valid_files": 984,
+      "invalid_files": 0,
+      "shutdown_near_zero_files": 2,
+      "channels": 4,
+      "start": "2004-02-12 10:32:39",
+      "end": "2004-02-19 06:22:39",
+      "documented_outcome": "Outer race failure in Bearing 1 (Ch 1)"
+    },
+    "3rd_test": {
+      "folder": "4th_test/txt",
+      "total_files": 6324,
+      "valid_files": 6324,
+      "invalid_files": 0,
+      "shutdown_near_zero_files": 1,
+      "channels": 4,
+      "start": "2004-03-04 09:27:46",
+      "end": "2004-04-18 02:42:55",
+      "documented_outcome": "Outer race failure in Bearing 3 (Ch 3)"
+    }
+  },
+  "processing_history": [
+    {
+      "step": "raw_ingestion_validation_and_feature_extraction",
+      "timestamp_utc": "2026-12-22T16:52:18.224636+00:00",
+      "total_files": 9464,
+      "total_valid_files": 9464,
+      "total_invalid_files": 0,
+      "unified_feature_rows": 9464,
+      "unified_feature_cols": 105,
+      "channel_feature_rows": 46480,
+      "runtime_seconds": 527.04
+    }
+  ]
+}

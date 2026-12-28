@@ -1,0 +1,44 @@
+{
+  "model_name": "RandomForestClassifier",
+  "version": "1.0.0",
+  "saved_at_utc": "2026-12-28T07:22:35.244632+00:00",
+  "artifact_file": "random_forest_classifier.joblib",
+  "horizon_hours": 6,
+  "hyperparameters": {
+    "max_depth": 6,
+    "min_samples_leaf": 10,
+    "n_estimators": 150
+  },
+  "feature_columns": [
+    "rms_max",
+    "rms_mean",
+    "rms_std_across_ch",
+    "kurtosis_max",
+    "kurtosis_mean",
+    "crest_factor_max",
+    "crest_factor_mean",
+    "impulse_factor_max",
+    "shape_factor_max",
+    "peak_to_peak_max",
+    "variance_max",
+    "skewness_max",
+    "spectral_energy_max",
+    "spectral_centroid_hz_mean",
+    "spectral_bandwidth_hz_mean",
+    "spectral_entropy_mean",
+    "spectral_kurtosis_max",
+    "band_ratio_0_1000hz_max",
+    "band_ratio_1000_3000hz_max",
+    "band_ratio_3000_6000hz_max",
+    "band_ratio_6000_10000hz_max",
+    "rms_max_ratio_to_early",
+    "rms_mean_ratio_to_early",
+    "kurtosis_max_ratio_to_early"
+  ],
+  "train_class_counts": {
+    "0": 9383,
+    "1": 78
+  },
+  "n_experiments_trained": 3,
+  "caveat": "Trained on 3 NASA IMS run-to-failure experiments only; validate on local machines before deployment."
+}

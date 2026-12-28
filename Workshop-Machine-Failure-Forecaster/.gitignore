@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Raw / Large data (do not commit raw NASA dataset)
+data/raw/
+*.zip
+*.rar
+*.7z
+
+# Logs & temporary files
+logs/*.log
+*.tmp
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+reports/results/audit_log.csv

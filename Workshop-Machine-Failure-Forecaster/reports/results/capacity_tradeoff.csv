@@ -1,0 +1,6 @@
+available_hours,allocated_hours,utilization_pct,scheduled_count,unscheduled_count,high_priority_unscheduled,risk_covered,risk_unscheduled,hypothetical_exposure_usd
+0.0,0.0,0.0,0,3,3,0.0,2.493,6231.5
+2.0,2.0,100.0,1,2,2,0.927,1.566,3925.74
+4.0,4.0,100.0,2,1,1,1.728,0.764,1950.97
+6.0,6.0,100.0,3,0,0,2.493,0.0,76.11
+8.0,6.0,75.0,3,0,0,2.493,0.0,76.11

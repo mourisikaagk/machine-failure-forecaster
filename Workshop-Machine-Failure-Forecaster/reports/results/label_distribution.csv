@@ -1,0 +1,10 @@
+horizon_hours,experiment_id,total_recordings,valid_labeled,positive_at_risk,negative_normal,positive_rate_pct,censored_count,post_failure_excluded
+1.0,1st_test,2156,2156,4,2152,0.19,0,0
+1.0,2nd_test,982,982,7,975,0.71,0,0
+1.0,3rd_test,6323,6323,7,6316,0.11,0,0
+3.0,1st_test,2156,2156,4,2152,0.19,0,0
+3.0,2nd_test,982,982,19,963,1.93,0,0
+3.0,3rd_test,6323,6323,19,6304,0.3,0,0
+6.0,1st_test,2156,2156,4,2152,0.19,0,0
+6.0,2nd_test,982,982,37,945,3.77,0,0
+6.0,3rd_test,6323,6323,37,6286,0.59,0,0
