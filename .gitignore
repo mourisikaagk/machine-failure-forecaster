@@ -1,4 +1,12 @@
-data/
 .venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
 audit.db
+data/uploads/
+data/forecaster.db
+data/forecaster.db-wal
+data/forecaster.db-shm
+# Keep processed NASA IMS dataset artifacts so cloud deploys boot with live data:
+!data/ims_features.csv
+!data/ims_dataset_info.json

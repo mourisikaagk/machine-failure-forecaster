@@ -1,0 +1,78 @@
+{
+  "dataset_name": "NASA IMS Bearing Run-to-Failure Dataset",
+  "source": "NSF I/UCR Center for Intelligent Maintenance Systems (IMS) / Rexnord Corp.",
+  "reference": "Qiu, H., Lee, J., Lin, J., Yu, G. (2006). Journal of Sound and Vibration, 289, 1066-1090.",
+  "rig_specs": {
+    "bearing_model": "Rexnord ZA-2115 double row roller bearing",
+    "shaft_speed_rpm": 2000.0,
+    "radial_load_lbs": 6000.0,
+    "sampling_rate_hz": 20000,
+    "points_per_snapshot": 20480,
+    "temperature_available": false,
+    "temperature_note": "Not recorded in the NASA IMS dataset (thermocouple data absent from archive)."
+  },
+  "fault_frequencies_hz": {
+    "BPFO": 236.4,
+    "BPFI": 296.9,
+    "BSF": 139.9,
+    "FTF": 14.8
+  },
+  "experiments": {
+    "Test1": {
+      "status": "processed",
+      "name": "IMS Set 1",
+      "source_dir": "1st_test",
+      "files_found": 2156,
+      "rows_extracted": 8624,
+      "channels": 8,
+      "interval_note": "Every 10 min (first 43 files every 5 min)",
+      "start_time": "2003-10-22 12:06:24",
+      "end_time": "2003-11-25 23:39:56",
+      "failed_bearings": [
+        "T1_B3",
+        "T1_B4"
+      ]
+    },
+    "Test2": {
+      "status": "processed",
+      "name": "IMS Set 2",
+      "source_dir": "2nd_test",
+      "files_found": 984,
+      "rows_extracted": 3936,
+      "channels": 4,
+      "interval_note": "Every 10 min",
+      "start_time": "2004-02-12 10:32:39",
+      "end_time": "2004-02-19 06:22:39",
+      "failed_bearings": [
+        "T2_B1"
+      ]
+    },
+    "Test3": {
+      "status": "processed",
+      "name": "IMS Set 3",
+      "source_dir": "3rd_test",
+      "files_found": 6324,
+      "rows_extracted": 25296,
+      "channels": 4,
+      "interval_note": "Every 10 min",
+      "start_time": "2004-03-04 09:27:46",
+      "end_time": "2004-04-18 02:42:55",
+      "failed_bearings": [
+        "T3_B3"
+      ]
+    }
+  },
+  "total_rows": 37856,
+  "total_bearings": 12,
+  "failed_bearings_count": 4,
+  "survived_bearings_count": 8,
+  "limitations": [
+    "Only 3 independent test-to-failure experiments (12 bearing runs total, 4 confirmed failures).",
+    "Note: distributed Test 3 archive (4th_test/txt) contains 6,324 snapshot files (more than the 4,448 cited in the original PDF readme).",
+    "Constant speed (2000 RPM) and constant radial load (6000 lbs); variable-load workshop machines may behave differently.",
+    "Test 2 and Test 3 provide only 1 accelerometer axis per bearing; X/Y dual-axis analysis is available only for Test 1.",
+    "No temperature sensor readings are included in the NASA IMS dataset.",
+    "RUL regression targets are capped at 120 operating hours (piecewise-linear PHM convention).",
+    "Operating hours exclude multi-day rig shutdown gaps (>30 min between snapshots)."
+  ]
+}
