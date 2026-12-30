@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop Machine Failure Forecaster</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile backdrop for slide-out navigation rail -->
+    <div class="rail-backdrop" id="railBackdrop" hidden onclick="App.toggleMobileNav(false)"></div>
+
+    <!-- Fixed Left Icon-Based Navigation Rail (Icon-only by default, expandable) -->
+    <aside class="nav-rail" id="navRail" aria-label="Main Navigation" data-expanded="false">
+      <div class="rail-top">
+        <button class="rail-brand" onclick="App.navigate('command')" title="Command Centre" aria-label="Workshop Machine Failure Forecaster Home">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+            </svg>
+          </div>
+          <div class="rail-brand-text">
+            <span class="brand-title">Workshop Machine</span>
+            <span class="brand-sub">Failure Forecaster</span>
+          </div>
+        </button>
+      </div>
+
+      <nav class="rail-nav" id="railNav" aria-label="Platform Modules"></nav>
+
+      <div class="rail-bottom">
+        <button class="rail-toggle" id="railToggleBtn" onclick="App.toggleNavRail()" title="Expand navigation" aria-label="Expand or collapse navigation rail" aria-expanded="false">
+          <svg class="rail-toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+          <span class="rail-label">Collapse Menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area (auto-adjusts to rail width) -->
+    <div class="app-main" id="appMain">
+      <!-- Global Sticky Header -->
+      <header class="top-header">
+        <div class="hdr-left">
+          <button class="hdr-icon-btn mobile-nav-btn" id="mobileNavBtn" onclick="App.toggleMobileNav()" title="Open Menu" aria-label="Open Navigation Menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+
+          <button class="brand-compact" onclick="App.navigate('command')" title="Return to Command Centre">
+            <span class="brand-title">Workshop Machine</span>
+            <span class="brand-sub-inline">Failure Forecaster</span>
+          </button>
+        </div>
+
+        <!-- Global Search -->
+        <div class="global-search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="globalSearchInput" placeholder="Search machines, alerts, inspections…" autocomplete="off" oninput="App.onGlobalSearch(this.value)" onfocus="App.onGlobalSearch(this.value)">
+          <div class="search-dropdown" id="globalSearchResults" hidden></div>
+        </div>
+
+        <div class="hdr-right">
+          <div class="hdr-clock" id="liveClock" title="Local Date & Time">—</div>
+          <button class="hdr-icon-btn" onclick="App.openSettingsModal()" title="Threshold & System Settings" aria-label="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/>
+            </svg>
+          </button>
+
+          <!-- Global Alert Centre Bell (Top-Right) -->
+          <button class="hdr-icon-btn bell-btn" onclick="App.toggleAlertCentre(true)" title="Global Alert Centre" aria-label="Alert Centre">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="bell-badge" id="alertUnreadBadge" hidden>0</span>
+          </button>
+
+          <button class="hdr-profile" onclick="App.openProfileModal()" title="Operator Profile & System Info" aria-label="Operator Profile">
+            <span class="avatar">OP</span>
+            <span class="hdr-status-dot" id="systemStatusDot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Breadcrumb & Workspace Title Bar -->
+      <div class="workspace-bar">
+        <div class="workspace-left">
+          <div class="breadcrumb" id="breadcrumbNav">
+            <span>Command Centre</span>
+          </div>
+          <h1 class="workspace-title" id="pageTitle">Command Centre</h1>
+          <p class="workspace-sub" id="pageSubtitle">Fleet-wide predictive maintenance command &amp; operational overview</p>
+        </div>
+        <div class="workspace-right">
+          <div class="history-btns">
+            <button class="btn btn-sm" onclick="history.back()" title="Go Back" aria-label="Go Back">←</button>
+            <button class="btn btn-sm" onclick="history.forward()" title="Go Forward" aria-label="Go Forward">→</button>
+          </div>
+          <div class="status-pill">
+            <span class="status-dot" id="pillStatusDot"></span>
+            <span id="systemStatusText">Connecting…</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content Workspace -->
+      <main class="content" id="viewContainer">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Initializing predictive maintenance platform…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Alert Centre Slide-Out Panel (Top-Right trigger) -->
+  <div class="drawer-backdrop" id="alertBackdrop" hidden onclick="App.toggleAlertCentre(false)"></div>
+  <aside class="alert-drawer" id="alertDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Global Alert Centre</h3>
+        <span class="drawer-sub" id="alertDrawerSub">Unread alerts from live application conditions</span>
+      </div>
+      <button class="icon-btn" onclick="App.toggleAlertCentre(false)" aria-label="Close alerts">×</button>
+    </div>
+    <div class="alert-filters">
+      <input type="text" id="acSearch" placeholder="Search alerts…" oninput="App.loadAlertCentre()">
+      <select id="acSeverity" onchange="App.loadAlertCentre()">
+        <option value="">All Severities</option>
+        <option>Critical</option>
+        <option>Warning</option>
+        <option>Informational</option>
+        <option>Healthy</option>
+      </select>
+      <select id="acReadState" onchange="App.loadAlertCentre()">
+        <option value="">All</option>
+        <option value="unread">Unread</option>
+        <option value="read">Read</option>
+      </select>
+      <button class="btn btn-sm" onclick="App.markAllAlertsRead()">Mark All Read</button>
+    </div>
+    <div class="drawer-body" id="alertDrawerBody"></div>
+  </aside>
+
+  <!-- Global Floating AI Maintenance Assistant Button (Bottom-Right on EVERY page) -->
+  <button class="ai-fab" id="aiFabBtn" onclick="App.toggleAssistant()" title="Open AI Maintenance Assistant" aria-label="AI Maintenance Assistant">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <circle cx="9" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="15" cy="10" r="1"/>
+    </svg>
+    <span>AI Assistant</span>
+  </button>
+
+  <!-- Slide-out AI Maintenance Assistant Chat Panel -->
+  <aside class="assistant-drawer" id="assistantDrawer" aria-hidden="true" aria-label="AI Maintenance Assistant">
+    <div class="drawer-header assistant-header">
+      <div class="assistant-title-wrap">
+        <div class="assistant-avatar" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/>
+            <circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>
+          </svg>
+        </div>
+        <div>
+          <h3>AI Maintenance Assistant</h3>
+          <span class="drawer-sub" id="assistantModeSub">Local Data Engine • Live dataset grounded</span>
+        </div>
+      </div>
+      <div class="assistant-hdr-actions">
+        <button class="btn btn-sm" id="clearChatBtn" onclick="App.clearAssistantChat()" title="Clear conversation">Clear</button>
+        <button class="icon-btn" onclick="App.toggleAssistant(false)" aria-label="Close assistant">×</button>
+      </div>
+    </div>
+
+    <div class="assistant-chips" id="assistantChips" aria-label="Suggested questions"></div>
+
+    <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite"></div>
+
+    <form class="assistant-input-bar" onsubmit="App.submitAssistant(event)">
+      <input type="text" id="assistantInput" maxlength="1000" placeholder="Ask about risk, RUL, alerts, costs, models…" autocomplete="off" aria-label="Ask AI Maintenance Assistant">
+      <button type="submit" id="assistantSendBtn" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- Shared Modal, Toasts & Tooltip -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden onclick="if(event.target===this) App.closeModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn" onclick="App.closeModal()" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="chart-tooltip" id="chartTooltip" hidden></div>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
